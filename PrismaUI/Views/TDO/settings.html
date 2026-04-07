@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="modal-status ms-success">
+        <div class="m-hd">
+            <div class="ms-icon">T</div>
+            <h3>TDO // CONFIGURATION</h3>
+        </div>
+
+        <div class="m-bd">
+            <div class="setting-item">
+                <label class="sw">
+                    <input type="checkbox" class="sw__chk" id="enabled-toggle">
+                    <div class="sw__track">
+                        <div class="sw__knob"></div>
+                    </div>
+                    <span style="margin-left: 10px;">FRAMEWORK ENABLED</span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label>GLOBAL MULTIPLIER</label>
+                <input type="range" id="multiplier" min="0.1" max="3.0" step="0.1" value="1.0">
+                <span id="multiplier-val">1.0x</span>
+            </div>
+
+            <div class="setting-item">
+                <label>BAR WIDTH (px)</label>
+                <input type="range" id="barWidth" min="100" max="1200" step="10" value="400">
+                <span id="barWidth-val">400px</span>
+            </div>
+
+            <div class="setting-item">
+                <label>BAR HEIGHT (px)</label>
+                <input type="range" id="barHeight" min="2" max="30" step="1" value="7">
+                <span id="barHeight-val">7px</span>
+            </div>
+
+            <div class="setting-item">
+                <label>BAR COLOR</label>
+                <div class="cp-wrap">
+                    <!-- SL gradient square -->
+                    <div class="cp-gradient" id="cp-gradient">
+                        <div class="cp-white"></div>
+                        <div class="cp-black"></div>
+                        <div class="cp-cursor" id="cp-cursor"></div>
+                    </div>
+                    <!-- Hue strip -->
+                    <div class="cp-hue" id="cp-hue">
+                        <div class="cp-hue-cursor" id="cp-hue-cursor"></div>
+                    </div>
+                    <!-- Hex input + swatch -->
+                    <div class="cp-bottom">
+                        <div id="barColor-swatch" class="color-swatch"></div>
+                        <input type="text" id="barColor-hex" class="cp-hex-input" maxlength="7" value="#FFFFFF">
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label>HORIZONTAL POSITION (X%)</label>
+                <input type="range" id="posX" min="0" max="100" step="1" value="50">
+                <span id="posX-val">50%</span>
+            </div>
+
+            <div class="setting-item">
+                <label>VERTICAL POSITION (Y%)</label>
+                <input type="range" id="posY" min="0" max="100" step="1" value="20">
+                <span id="posY-val">20%</span>
+            </div>
+
+            <div class="setting-item">
+                <label class="sw">
+                    <input type="checkbox" class="sw__chk" id="preview-toggle" onchange="togglePreview(this.checked)">
+                    <div class="sw__track">
+                        <div class="sw__knob"></div>
+                    </div>
+                    <span style="margin-left: 10px;">SHOW PREVIEW BAR</span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label class="sw">
+                    <input type="checkbox" class="sw__chk" id="debug-toggle">
+                    <div class="sw__track">
+                        <div class="sw__knob"></div>
+                    </div>
+                    <span style="margin-left: 10px;">DEBUG MODE (verbose logging)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="m-ft">
+            <button class="btn" onclick="saveSettings()">COMMIT CHANGES</button>
+        </div>
+    </div>
+    <script src="settings.js"></script>
+</body>
+</html>
